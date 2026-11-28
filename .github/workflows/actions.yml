@@ -22,13 +22,12 @@ jobs:
     timeout-minutes: 9999
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Runs a single command using the runners shell
-      - name: Run download curl
+      - uses: actions/checkout@v4
+      - name: Run set-sing-box.sh
         run: |
-          curl -SL --connect-timeout 30 -m 60 --speed-time 30 --speed-limit 1 --retry 2 -H "Connection: keep-alive" -k "https://raw.githubusercontent.com/EDGIR/ProxyBridge/master/set-sing-box.sh" -o set-sing-box.sh -O
           sudo chmod -v u+x set-sing-box.sh
           bash set-sing-box.sh 
-
+    
       # 发送附件到邮件
       - name: Send email with attachments
         if: success()
